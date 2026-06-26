@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DivertiMundo 2.0</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section id="pantallaInicio" class="pantalla activa">
+    <div class="card inicio-card">
+        <div class="logo planeta">🌎</div>
+
+        <h1>DivertiMundo</h1>
+        <h2>Salvar el Mundo</h2>
+
+        <p class="descripcion">
+            Negocia recursos, construye proyectos y salva el mundo con otros países.
+        </p>
+
+        <input type="text" id="nombreJugador" placeholder="Ingresa tu nombre">
+
+        <div class="botones">
+            <button onclick="crearPartida()">Crear partida</button>
+            <button onclick="mostrarUnirse()">Unirse a partida</button>
+        </div>
+
+        <div id="formUnirse" class="form-unirse oculto">
+            <input type="text" id="codigoSalaInput" placeholder="Código de sala">
+            <button onclick="unirsePartida()">Entrar con código</button>
+        </div>
+
+        <p class="nota-mini">
+            Recomendado: 4 jugadores desde PC o celular.
+        </p>
+    </div>
+</section>
+
+<section id="pantallaSala" class="pantalla">
+    <div class="card">
+        <h2>🔑 Sala de espera</h2>
+
+        <p>Comparte este código:</p>
+
+        <div id="codigoSala" class="codigo">------</div>
+
+        <p id="contadorJugadores" class="contador">0 / 4</p>
+
+        <div id="listaJugadores" class="lista-jugadores"></div>
+
+        <p class="nota">
+            La partida comenzará automáticamente cuando ingresen 4 jugadores.
+        </p>
+    </div>
+</section>
+
+<section id="pantallaJuego" class="pantalla">
+    <header class="header-juego">
+        <div>
+            <h2>🌎 DivertiMundo</h2>
+            <span>Sala: <b id="codigoJuego">------</b></span>
+        </div>
+
+        <div class="timer">
+            ⏱ <span id="tiempoJuego">10:00</span>
+        </div>
+    </header>
+
+    <main class="layout-juego">
+
+        <section class="panel jugador-panel">
+            <h2>Tu país</h2>
+
+            <div class="pais-grande" id="banderaPais">🏳️</div>
+            <h3 id="paisJugador">País</h3>
+
+            <p id="recursoJugador">Recurso</p>
+
+            <div class="proyecto-box">
+                <h3 id="proyectoJugador">Proyecto</h3>
+                <p>Recursos necesarios:</p>
+                <div id="requisitosProyecto" class="recursos-grid"></div>
+            </div>
+
+            <h3>Inventario</h3>
+            <div id="misRecursos" class="recursos-grid"></div>
+
+            <p class="puntos">
+                Puntos: <span id="puntosJugador">0</span>
+            </p>
+
+            <button class="btn-construir" onclick="construirProyecto()">
+                🏗 Construir proyecto
+            </button>
+        </section>
+
+        <section class="panel centro-panel">
+            <h2>🗺️ Mapa del mundo</h2>
+
+            <div class="mapa">
+                <div id="mapaPeru" class="pais-mapa peru">🇵🇪<span>Perú</span></div>
+                <div id="mapaBrasil" class="pais-mapa brasil">🇧🇷<span>Brasil</span></div>
+                <div id="mapaJapon" class="pais-mapa japon">🇯🇵<span>Japón</span></div>
+                <div id="mapaAlemania" class="pais-mapa alemania">🇩🇪<span>Alemania</span></div>
+            </div>
+
+            <h2>🌍 Estado del mundo</h2>
+
+            <div class="barra-mundo">
+                <div id="progresoMundo"></div>
+            </div>
+
+            <p id="textoMundo">0% salvado - 0/4 proyectos construidos</p>
+
+            <h2>👥 Jugadores</h2>
+            <div id="jugadoresJuego" class="jugadores-grid"></div>
+
+            <h2>📈 Ranking en vivo</h2>
+            <div id="rankingVivo" class="ranking-vivo"></div>
+
+            <h2>⚡ Evento</h2>
+            <div id="eventoTexto" class="evento">
+                Esperando el primer evento mundial...
+            </div>
+        </section>
+
+        <section class="panel chat-panel">
+            <h2>💬 Chat de negociación</h2>
+
+            <div id="chatMensajes" class="chat"></div>
+
+            <div class="chat-input">
+                <input type="text" id="mensajeInput" placeholder="Ejemplo: Cambio cobre x2 por café x1">
+                <button onclick="enviarMensaje()">Enviar</button>
+            </div>
+
+            <hr>
+
+            <h2>🤝 Comercio</h2>
+
+            <select id="jugadorDestino"></select>
+
+            <label>Yo doy:</label>
+            <select id="darRecurso">
+                <option>Cobre</option>
+                <option>Café</option>
+                <option>Tecnología</option>
+                <option>Maquinaria</option>
+            </select>
+
+            <input type="number" id="darCantidad" value="1" min="1">
+
+            <label>Quiero recibir:</label>
+            <select id="pedirRecurso">
+                <option>Cobre</option>
+                <option>Café</option>
+                <option>Tecnología</option>
+                <option>Maquinaria</option>
+            </select>
+
+            <input type="number" id="pedirCantidad" value="1" min="1">
+
+            <button onclick="enviarOferta()">Enviar oferta</button>
+        </section>
+
+    </main>
+</section>
+
+<section id="pantallaRanking" class="pantalla">
+    <div class="card ranking-card-final">
+        <h2>🏆 Ranking Final</h2>
+
+        <div id="estadoMundoFinal" class="estado-final"></div>
+        <div id="ganadorFinal" class="ganador"></div>
+        <div id="rankingFinal" class="ranking"></div>
+
+        <button onclick="location.reload()">Nueva partida</button>
+    </div>
+</section>
+
+<div id="modalOferta" class="modal oculto">
+    <div class="modal-card">
+        <h2>🤝 Oferta recibida</h2>
+
+        <p id="textoOferta"></p>
+
+        <button onclick="aceptarOferta()">Aceptar</button>
+        <button onclick="cerrarOferta()">Rechazar</button>
+    </div>
+</div>
+
+<div id="overlayEvento" class="overlay-evento oculto">
+    <div class="evento-grande-card">
+        <h2>⚡ Evento mundial</h2>
+        <p id="textoEventoGrande"></p>
+    </div>
+</div>
+
+<div id="overlayConstruccion" class="overlay-evento oculto">
+    <div class="evento-grande-card construccion-card">
+        <h2>🏗 Construyendo...</h2>
+        <div class="barra-construccion">
+            <div id="barraConstruccionInterna"></div>
+        </div>
+        <p id="textoConstruccion"></p>
+    </div>
+</div>
+
+<div id="toastLogro" class="toast-logro oculto">
+    <h3 id="tituloLogro">🏅 Logro</h3>
+    <p id="textoLogro">Descripción</p>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
